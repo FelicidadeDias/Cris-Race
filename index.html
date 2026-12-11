@@ -29,7 +29,7 @@
 (()=>{'use strict';
 const canvas=document.getElementById('game'),ctx=canvas.getContext('2d'),overlay=document.getElementById('overlay');
 const scoreEl=document.getElementById('score'),speedEl=document.getElementById('speed'),bestEl=document.getElementById('best');
-const W=450,H=700,road={x:75,w:300},laneW:100;
+const W=450,H=700,road={x:75,w:300},laneW=100;
 let running=false,score=0,best=Number(localStorage.getItem('crisRaceBest')||0),speed=5,frame=0,player={lane:1,x:225,y:565,w:48,h:82},traffic=[],lines=0,last=0,raf=0;
 bestEl.textContent=String(best).padStart(5,'0');
 const colors=['#ff5d67','#ffc857','#8d83ff','#e9f2f7','#48d6a5'];
