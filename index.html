@@ -1,79 +1,93 @@
 <!doctype html>
 <html lang="pt">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#07111f"><meta name="description" content="Cris Race — jogo de corrida arcade, gratuito e jogável offline.">
-<link rel="manifest" href="./manifest.json"><link rel="icon" href="./icon.svg" type="image/svg+xml">
-<title>Cris Race — Street Rush</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#25143d"><meta name="description" content="GAME CRIS — Princess Beauty, jogo de princesas, penteados, maquilhagem e moda.">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg">
+<title>GAME CRIS · Princess Beauty</title>
 <style>
-:root{color-scheme:dark;--bg:#07111f;--panel:#101e30;--cyan:#35d9ff;--gold:#ffca5c;--muted:#91a4ba}
-*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:radial-gradient(ellipse at 50% 0%,#18334c 0,#07111f 58%);font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#f5f8fc}body{display:flex;justify-content:center;padding:12px 12px calc(14px + env(safe-area-inset-bottom))}
-.app{width:min(100%,520px);display:flex;flex-direction:column;gap:12px}.top{display:flex;align-items:center;justify-content:space-between;padding:4px 2px}.brand{font-weight:950;letter-spacing:2px;font-size:clamp(22px,6vw,30px);font-style:italic}.brand span{color:var(--cyan)}.tag{font-size:10px;letter-spacing:2px;color:var(--muted);font-weight:800}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat{background:#101e30d9;border:1px solid #29415a;border-radius:13px;padding:9px 10px}.stat small{display:block;color:var(--muted);font-size:9px;letter-spacing:1.5px;font-weight:800}.stat strong{font-size:20px;font-variant-numeric:tabular-nums}
-.game-wrap{position:relative;border:1px solid #36536d;border-radius:18px;overflow:hidden;background:#101923;box-shadow:0 18px 50px #0008;touch-action:none}.game-wrap canvas{display:block;width:100%;height:auto;aspect-ratio:9/14}
-.overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:22px;background:linear-gradient(#07111f99,#07111fdd);text-align:center}.overlay.hidden{display:none}.dialog{width:min(100%,330px);padding:23px 19px;border:1px solid #45627a;background:#0c1a2aee;border-radius:19px;box-shadow:0 16px 50px #0009}.dialog h1{margin:0 0 7px;font-size:29px;letter-spacing:1px}.dialog p{color:#b6c5d5;font-size:13px;line-height:1.55;margin:0 0 17px}.primary{border:0;border-radius:12px;padding:14px 22px;width:100%;font-weight:950;letter-spacing:1px;color:#06121e;background:linear-gradient(110deg,#35d9ff,#8cf0ff);font-size:14px;box-shadow:0 5px 20px #35d9ff44}
-.hint{color:var(--muted);font-size:11px;margin-top:12px}.controls{display:grid;grid-template-columns:1fr 1fr;gap:12px}.control{border:1px solid #3b526b;border-radius:15px;background:linear-gradient(145deg,#172b40,#0e1b2a);color:white;min-height:65px;font-size:22px;font-weight:900;touch-action:none;user-select:none}.control:active{background:#24435e;transform:scale(.98)}.control small{display:block;font-size:9px;letter-spacing:1.4px;color:#9db1c6;margin-top:2px}
-.footer{text-align:center;color:#71869d;font-size:10px;letter-spacing:.8px;padding:2px}.footer b{color:#b9d9ed}
-@media(min-width:600px){body{align-items:center}.app{gap:14px}.controls{max-width:100%}}
-</style>
-</head>
+:root{--plum:#28183f;--violet:#8052b8;--pink:#f2a9d5;--gold:#f7d889;--cream:#fff8f1;--ink:#3d2850}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% 0,#684a83 0,#2b1a43 55%,#1b132c 100%);font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:var(--cream);min-height:100vh}
+button{font:inherit;cursor:pointer;border:0} .app{max-width:1120px;margin:auto;padding:14px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 4px 16px}.brand{display:flex;align-items:center;gap:10px}.logo{width:46px;height:46px;border-radius:16px;background:linear-gradient(145deg,#fff1c4,#e8a9db 55%,#9266c9);display:grid;place-items:center;color:#49264e;font-size:25px;box-shadow:0 7px 20px #120b2680}.brand h1{font-size:clamp(20px,4vw,29px);margin:0;letter-spacing:1.5px}.brand small{display:block;color:#e9d5f4;font-size:10px;letter-spacing:3px}.top-actions{display:flex;gap:8px}.pill{border:1px solid #ffffff35;background:#ffffff13;color:#fff;border-radius:999px;padding:9px 13px;font-size:12px}
+.hero{text-align:center;margin:5px 0 16px}.hero h2{font-family:Georgia,serif;font-size:clamp(25px,5vw,38px);margin:0;color:#ffe9b7;text-shadow:0 3px 15px #160d2b}.hero p{margin:5px 0;color:#eadcf3;font-size:13px}
+.layout{display:grid;grid-template-columns: minmax(0,1fr) minmax(310px,.9fr);gap:15px;align-items:stretch}
+.panel{background:linear-gradient(145deg,#fff9f0f5,#f7e8f5f2);color:var(--ink);border:1px solid #fff9;border-radius:24px;box-shadow:0 16px 45px #120b3655;overflow:hidden}
+.select-head{padding:15px 17px 8px;display:flex;justify-content:space-between;align-items:center}.select-head h3{margin:0;font: bold 17px Georgia,serif}.muted{font-size:11px;color:#8a7197}
+.avatar-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;padding:8px 13px 15px}
+.avatar-card{background:#fff;border:2px solid transparent;border-radius:16px;padding:6px 5px 8px;color:#52395e;box-shadow:0 4px 12px #50325d12;transition:.18s}.avatar-card.active{border-color:#b66ac4;background:#fff5ff;box-shadow:0 0 0 3px #dba8e555}.avatar-card svg{width:100%;height:95px;display:block}.avatar-card b{font-size:11px;display:block;margin-top:2px}.avatar-card small{font-size:9px;color:#9a7da2}
+.studio{min-height:520px;position:relative;background:linear-gradient(180deg,#f8dff1 0%,#e9c9ee 50%,#d5b6e3 100%);display:flex;flex-direction:column}
+.studio:before{content:"";position:absolute;inset:12px;border:1px solid #fff9;border-radius:18px;pointer-events:none}
+.studio-top{z-index:1;padding:15px 18px 0;display:flex;justify-content:space-between;color:#684875;font-size:11px;font-weight:700;letter-spacing:1px}
+.character-stage{position:relative;flex:1;display:grid;place-items:center;min-height:340px;overflow:hidden}
+.glow{position:absolute;width:270px;height:270px;border-radius:50%;background:radial-gradient(circle,#fff9 0,#fff5 45%,#ffffff00 72%);top:32px}
+.character{position:relative;width:min(82%,330px);height:365px;filter:drop-shadow(0 15px 15px #66407135);z-index:1}
+.character svg{width:100%;height:100%;overflow:visible}
+.nameplate{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);background:#fffdf2e8;color:#684875;border:1px solid #fff;border-radius:999px;padding:7px 17px;font: bold 13px Georgia,serif;white-space:nowrap;box-shadow:0 4px 12px #56335a22}
+.studio-bottom{z-index:2;padding:12px 15px 16px;display:flex;gap:8px;justify-content:center}.action{background:linear-gradient(135deg,#9c62bd,#71439e);color:white;border-radius:13px;padding:11px 16px;font-weight:700;font-size:12px;box-shadow:0 5px 12px #70428c33}.action.light{background:#fff;color:#734a86;border:1px solid #ead6ef;box-shadow:none}
+.editor{padding:17px}.editor h3{font: bold 19px Georgia,serif;margin:0 0 4px}.editor>p{font-size:11px;color:#91799a;margin:0 0 14px}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:13px}.tab{border-radius:12px;background:#f1e5f3;color:#755780;padding:10px 4px;font-size:11px;font-weight:700}.tab.active{background:linear-gradient(135deg,#9c62bd,#71439e);color:white}
+.option-title{font-size:11px;font-weight:800;color:#8b6a96;letter-spacing:1px;margin:12px 0 8px;text-transform:uppercase}.options{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.opt{background:#fff;border:1px solid #efdfef;border-radius:13px;padding:9px 4px;color:#5a4265;font-size:10px;min-height:67px}.opt.active{border:2px solid #a76cba;background:#fff4ff}.swatch{width:26px;height:26px;border-radius:50%;margin:0 auto 5px;border:2px solid #ffffff;box-shadow:0 0 0 1px #cdbbd2}.opt .emoji{font-size:22px;display:block;margin-bottom:4px}
+.challenge{margin-top:13px;padding:12px;border-radius:15px;background:linear-gradient(135deg,#fff1ce,#fbe2f4);color:#684875;font-size:11px}.challenge strong{display:block;font: bold 14px Georgia,serif;margin-bottom:3px}.bottom-note{text-align:center;color:#d9c5e6;font-size:10px;padding:13px}
+@media(max-width:740px){.app{padding:10px}.layout{grid-template-columns:1fr}.studio{min-height:475px;order:0}.avatar-panel{order:1}.editor-panel{order:2}.character{height:335px;width:min(78%,300px)}.avatar-card svg{height:82px}.hero{margin-bottom:12px}.top-actions .pill{padding:8px 10px}}
+@media(min-width:741px){.studio{grid-column:1;grid-row:1}.editor-panel{grid-column:2;grid-row:1}.avatar-panel{grid-column:1 / -1;grid-row:2}.avatar-grid{grid-template-columns:repeat(6,1fr)}.avatar-card svg{height:110px}}
+</style></head>
 <body><main class="app">
-<header class="top"><div class="brand">CRIS <span>RACE</span></div><div class="tag">STREET RUSH · ARCADE</div></header>
-<section class="stats"><div class="stat"><small>PONTUAÇÃO</small><strong id="score">00000</strong></div><div class="stat"><small>VELOCIDADE</small><strong id="speed">0 <small style="display:inline;color:#91a4ba">KM/H</small></strong></div><div class="stat"><small>RECORDE</small><strong id="best">00000</strong></div></section>
-<div class="game-wrap"><canvas id="game" width="450" height="700" aria-label="Pista do jogo Cris Race"></canvas>
-<div class="overlay" id="overlay"><div class="dialog"><div class="tag">PREPARADO PARA A CORRIDA?</div><h1 id="headline">CRIS RACE</h1><p id="message">Desvia dos carros, mantém-te na pista e tenta bater o teu recorde. A corrida funciona mesmo sem Internet.</p><button class="primary" id="start">INICIAR CORRIDA</button><div class="hint">Usa ◀ ▶ ou as teclas de direcção</div></div></div></div>
-<div class="controls"><button class="control" id="left" aria-label="Virar à esquerda">◀<small>ESQUERDA</small></button><button class="control" id="right" aria-label="Virar à direita">▶<small>DIREITA</small></button></div>
-<div class="footer">CRIS RACE <b>•</b> JOGA OFFLINE <b>•</b> FEITO PARA TELEMÓVEIS</div>
+<header><div class="brand"><div class="logo">✦</div><div><h1>GAME CRIS</h1><small>PRINCESS BEAUTY STUDIO</small></div></div><div class="top-actions"><button class="pill" id="soundBtn">♫ Som: desligado</button><button class="pill" id="resetBtn">↺ Reiniciar</button></div></header>
+<section class="hero"><h2>O teu salão, o teu reino!</h2><p>Escolhe uma princesa e cria um visual digno de um conto de fadas.</p></section>
+<div class="layout">
+<section class="panel studio"><div class="studio-top"><span>✧ ESTÚDIO REAL ✧</span><span id="lookCount">VISUAL 01</span></div><div class="character-stage"><div class="glow"></div><div class="character" id="mainCharacter"></div><div class="nameplate" id="princessName">Aurora</div></div><div class="studio-bottom"><button class="action light" id="randomBtn">✧ Surpreende-me</button><button class="action" id="saveBtn">♡ Guardar visual</button></div></section>
+<section class="panel editor-panel"><div class="editor"><h3>Atelier de beleza</h3><p>Personaliza cada detalhe da tua princesa.</p><div class="tabs" id="tabs"><button class="tab active" data-tab="hair">Cabelo</button><button class="tab" data-tab="makeup">Pintura</button><button class="tab" data-tab="dress">Roupa</button><button class="tab" data-tab="accessory">Acessórios</button></div><div id="controls"></div><div class="challenge"><strong>✦ Desafio real</strong><span id="challengeText">Cria um visual de baile para a princesa.</span></div></div></section>
+<section class="panel avatar-panel"><div class="select-head"><h3>Escolhe a tua princesa</h3><span class="muted">6 personagens originais em 3D estilizado</span></div><div class="avatar-grid" id="avatarGrid"></div></section>
+</div><div class="bottom-note">GAME CRIS · Princess Beauty · O teu estilo, a tua magia.</div>
 </main>
 <script>
-(()=>{'use strict';
-const canvas=document.getElementById('game'),ctx=canvas.getContext('2d'),overlay=document.getElementById('overlay');
-const scoreEl=document.getElementById('score'),speedEl=document.getElementById('speed'),bestEl=document.getElementById('best');
-const W=450,H=700,road={x:75,w:300},laneW=100;
-let running=false,score=0,best=Number(localStorage.getItem('crisRaceBest')||0),speed=5,frame=0,player={lane:1,x:225,y:565,w:48,h:82},traffic=[],lines=0,last=0,raf=0;
-bestEl.textContent=String(best).padStart(5,'0');
-const colors=['#ff5d67','#ffc857','#8d83ff','#e9f2f7','#48d6a5'];
-function rounded(x,y,w,h,r,color){ctx.fillStyle=color;ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fill()}
-function car(x,y,w,h,color,playerCar=false){
- ctx.save();ctx.translate(x,y);
- ctx.shadowColor='#0009';ctx.shadowBlur=10;ctx.shadowOffsetY=5;
- rounded(-w/2,-h/2,w,h,10,color);ctx.shadowBlur=0;ctx.shadowOffsetY=0;
- rounded(-w*.36,-h*.27,w*.72,h*.28,5,'#152b3b');
- rounded(-w*.34,h*.08,w*.68,h*.25,5,'#28465a');
- ctx.fillStyle='#dff8ff';ctx.fillRect(-w*.39,-h*.39,w*.18,5);ctx.fillRect(w*.21,-h*.39,w*.18,5);
- ctx.fillStyle=playerCar?'#ffefad':'#ff7777';ctx.fillRect(-w*.36,h*.36,w*.2,5);ctx.fillRect(w*.16,h*.36,w*.2,5);
- ctx.fillStyle='#0a1119';ctx.fillRect(-w*.57,-h*.31,5,17);ctx.fillRect(w*.52,-h*.31,5,17);ctx.fillRect(-w*.57,h*.17,5,17);ctx.fillRect(w*.52,h*.17,5,17);
- if(playerCar){ctx.fillStyle='#fff';ctx.fillRect(-2,-h*.45,4,9)}ctx.restore();
+const princesses=[
+{name:"Aurora",kind:"Conto de fadas",skin:"#f3c9a9",hair:"#e8ad62",hair2:"#a75b38",dress:"#e88eb9",eyes:"#648a9a",style:"animation"},
+{name:"Amara",kind:"Realeza africana",skin:"#9b5d3f",hair:"#211a20",hair2:"#3a2524",dress:"#b77ae0",eyes:"#49302a",style:"human"},
+{name:"Celeste",kind:"Princesa do gelo",skin:"#efd0bd",hair:"#b9d6e7",hair2:"#7599ba",dress:"#8ac7e5",eyes:"#4e8cae",style:"animation"},
+{name:"Isabela",kind:"Jardim encantado",skin:"#d9a17c",hair:"#542b24",hair2:"#9a5135",dress:"#8cbd87",eyes:"#527c58",style:"human"},
+{name:"Maya",kind:"Princesa do sol",skin:"#bd7955",hair:"#231820",hair2:"#6c2b38",dress:"#f0a34c",eyes:"#49302a",style:"animation"},
+{name:"Valentina",kind:"Baile real",skin:"#f0c5b0",hair:"#5b3028",hair2:"#bd7253",dress:"#ba8bd6",eyes:"#608b75",style:"human"}
+];
+const choices={
+hair:[["Ondulado","🌊"],["Caracóis","〰️"],["Trança real","♕"],["Coque","♧"],["Liso longo","〰"]],
+makeup:[["Natural","🌸"],["Rosa","💗"],["Dourado","✨"],["Noite","🌙"],["Coral","🧡"],["Lilás","💜"]],
+dress:[["Baile","👗"],["Princesa","💎"],["Moderno","🩷"],["Floral","🌺"],["Gala","✨"],["Fantasia","🦋"]],
+accessory:[["Coroa","👑"],["Tiara","✧"],["Brincos","💠"],["Colar","📿"],["Laço","🎀"],["Flores","🌼"]]
+};
+const palette={hair:["#211820","#5a3028","#b97843","#e5c28a","#c8dce9","#a94c72","#4b3a83"],makeup:["#e9a6b5","#d96c91","#e4b64e","#9b6cb4","#e88765","#a5b5e8"],dress:["#df8eb8","#8c75c8","#70a9d2","#dcaa59","#8cbd87","#bd83d7"],accessory:["#f4d27c","#e6a8cb","#b9e0e9","#c4a4e8","#e9a5a1","#ffffff"]};
+let selected=0,tab="hair",look={hair:0,makeup:0,dress:0,accessory:0},saved=0;
+const $=id=>document.getElementById(id);
+function svgFor(p,mini=false){
+const hair=palette.hair[look.hair%palette.hair.length], dress=palette.dress[look.dress%palette.dress.length], makeup=palette.makeup[look.makeup%palette.makeup.length];
+const accessory=look.accessory;
+return `<svg viewBox="0 0 300 390" role="img" aria-label="Princesa ${p.name}">
+<defs><linearGradient id="skin" x2="1" y2="1"><stop stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#7c3c32" stop-opacity=".12"/></linearGradient><linearGradient id="cloth" x2="1" y2="1"><stop stop-color="#fff" stop-opacity=".45"/><stop offset="1" stop-color="#42204c" stop-opacity=".25"/></linearGradient><linearGradient id="hairshine"><stop stop-color="#fff" stop-opacity=".25"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#180d22" stop-opacity=".28"/></linearGradient></defs>
+<ellipse cx="150" cy="365" rx="94" ry="13" fill="#765084" opacity=".18"/>
+<!-- hair back --> <path d="M75 142 Q47 36 147 25 Q254 24 230 156 L229 247 Q210 281 199 211 L91 220 Q83 274 65 239Z" fill="${hair}" stroke="#5a354d" stroke-opacity=".28" stroke-width="3"/>
+<!-- body and gown --> <path d="M113 220 Q77 229 61 274 L22 363 Q150 397 278 363 L239 274 Q222 229 187 220Z" fill="${dress}" stroke="#fff" stroke-opacity=".45" stroke-width="3"/><path d="M112 226 Q150 260 188 226 L219 354 Q150 376 81 354Z" fill="url(#cloth)"/><path d="M112 236 L150 268 L188 236" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="4"/><path d="M48 350 Q150 371 252 350" fill="none" stroke="#fff" stroke-opacity=".42" stroke-width="4"/>
+<!-- neck --> <path d="M128 193 L126 232 Q150 252 174 232 L171 192Z" fill="${p.skin}"/>
+<!-- face --> <path d="M91 105 Q91 52 150 53 Q211 52 210 112 L199 166 Q188 208 150 215 Q111 208 101 166Z" fill="${p.skin}" stroke="#8a554a" stroke-opacity=".22" stroke-width="2"/><path d="M91 105 Q91 52 150 53 Q211 52 210 112 L199 166 Q188 208 150 215 Q111 208 101 166Z" fill="url(#skin)"/>
+<!-- ears --> <ellipse cx="92" cy="143" rx="11" ry="18" fill="${p.skin}"/><ellipse cx="208" cy="143" rx="11" ry="18" fill="${p.skin}"/>
+<!-- fringe --> <path d="M89 122 Q78 43 145 38 Q216 38 213 119 Q194 90 176 82 Q137 111 89 122Z" fill="${hair}"/><path d="M91 120 Q96 76 132 58" fill="none" stroke="url(#hairshine)" stroke-width="12"/>
+<!-- eyes --> <path d="M111 139 Q127 126 140 139 Q127 151 111 139 M160 139 Q176 126 190 139 Q176 151 160 139" fill="#fff"/><ellipse cx="127" cy="139" rx="5" ry="7" fill="${p.eyes}"/><ellipse cx="176" cy="139" rx="5" ry="7" fill="${p.eyes}"/><circle cx="129" cy="137" r="2" fill="#fff"/><circle cx="178" cy="137" r="2" fill="#fff"/><path d="M109 129 Q126 120 141 130 M159 130 Q176 120 192 129" fill="none" stroke="#4c2c31" stroke-width="3" stroke-linecap="round"/>
+<!-- makeup blush --> <ellipse cx="108" cy="160" rx="13" ry="7" fill="${makeup}" opacity=".38"/><ellipse cx="192" cy="160" rx="13" ry="7" fill="${makeup}" opacity=".38"/><path d="M137 174 Q150 183 164 174 Q151 194 137 174Z" fill="${makeup}" stroke="#a34d68" stroke-width="1"/><path d="M149 151 Q143 166 150 167" fill="none" stroke="#9c6558" stroke-opacity=".45" stroke-width="2"/>
+<!-- hair style accents -->${look.hair===1?'<path d="M80 112 Q42 165 80 221 Q105 249 93 175 M220 112 Q258 165 220 221 Q195 249 207 175" fill="none" stroke="'+hair+'" stroke-width="18" stroke-linecap="round"/>':look.hair===2?'<path d="M89 83 Q55 138 92 190 M211 83 Q245 138 208 190" fill="none" stroke="'+hair+'" stroke-width="12" stroke-linecap="round" stroke-dasharray="7 5"/>':''}
+<!-- jewellery --> <circle cx="91" cy="164" r="5" fill="#f8dc8d"/><circle cx="209" cy="164" r="5" fill="#f8dc8d"/>
+${accessory===0?'<path d="M111 70 L119 40 L139 57 L151 24 L166 57 L188 39 L193 73Z" fill="#f4d27c" stroke="#9f7337" stroke-width="3"/><circle cx="151" cy="48" r="6" fill="#f7f2ff"/>':accessory===1?'<path d="M105 73 Q150 29 195 73" fill="none" stroke="#f4d27c" stroke-width="7"/>':accessory===5?'<g fill="#f4c9df"><circle cx="110" cy="76" r="8"/><circle cx="125" cy="62" r="8"/><circle cx="181" cy="62" r="8"/><circle cx="195" cy="76" r="8"/></g>':''}
+<path d="M132 221 Q150 231 168 221" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="3"/>
+</svg>`;
 }
-function draw(){
- ctx.clearRect(0,0,W,H);
- let g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#244b43');g.addColorStop(1,'#142c2a');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
- for(let i=0;i<18;i++){let y=(i*53+(frame*speed*.45)%53);ctx.fillStyle=i%2?'#315d4c':'#284e43';ctx.fillRect(12+(i*71)%55,y,3,14);ctx.fillRect(390+(i*47)%45,y,3,14)}
- ctx.fillStyle='#252e39';ctx.fillRect(road.x,0,road.w,H);
- ctx.fillStyle='#f0c66b';ctx.fillRect(road.x,0,5,H);ctx.fillRect(road.x+road.w-5,0,5,H);
- ctx.fillStyle='#d4dce4';for(let lane=1;lane<3;lane++)for(let y=-50+(frame*speed*1.3)%90;y<H;y+=90)ctx.fillRect(road.x+lane*laneW-2,y,4,46);
- traffic.forEach(t=>car(t.x,t.y,46,78,t.color));car(road.x+player.lane*laneW+50,player.y,49,86,'#21c5ed',true);
- // road-side light markers
- for(let y=-25+(frame*speed)%90;y<H;y+=90){rounded(road.x-13,y,5,20,2,'#d8e8e9');rounded(road.x+road.w+8,y,5,20,2,'#d8e8e9')}
-}
-function spawn(){let lane=Math.floor(Math.random()*3);if(traffic.some(t=>t.lane===lane&&t.y<150))return;traffic.push({lane,x:road.x+lane*laneW+50,y:-65,color:colors[Math.floor(Math.random()*colors.length)],w:46,h:78})}
-function end(){running=false;cancelAnimationFrame(raf);if(score>best){best=score;localStorage.setItem('crisRaceBest',String(best));bestEl.textContent=String(best).padStart(5,'0')}
- document.getElementById('headline').textContent='FIM DE CORRIDA';document.getElementById('message').textContent='Pontuação: '+score+' pontos. '+(score>=best?'Novo recorde!':'Continua a treinar para superar o teu recorde.');document.getElementById('start').textContent='JOGAR NOVAMENTE';overlay.classList.remove('hidden');}
-function loop(ts){if(!running)return;const dt=Math.min((ts-last)/16.67,2)||1;last=ts;frame+=dt;speed=Math.min(5+score/500,12);
- if(frame%Math.max(24,Math.floor(68-speed*3))<dt)spawn();
- traffic.forEach(t=>t.y+=speed*dt);traffic=traffic.filter(t=>t.y<H+100);
- const px=road.x+player.lane*laneW+50;
- for(const t of traffic){if(t.lane===player.lane&&Math.abs(t.y-player.y)<68){end();draw();return}}
- score+=Math.max(1,Math.floor(speed*dt/3));scoreEl.textContent=String(score).padStart(5,'0');speedEl.innerHTML=Math.round(speed*18)+' <small style="display:inline;color:#91a4ba">KM/H</small>';
- draw();raf=requestAnimationFrame(loop)}
-function start(){score=0;frame=0;speed=5;traffic=[];player.lane=1;scoreEl.textContent='00000';speedEl.innerHTML='0 <small style="display:inline;color:#91a4ba">KM/H</small>';overlay.classList.add('hidden');running=true;last=performance.now();draw();raf=requestAnimationFrame(loop)}
-function move(d){if(running)player.lane=Math.max(0,Math.min(2,player.lane+d))}
-document.getElementById('start').addEventListener('click',start);
-document.getElementById('left').addEventListener('pointerdown',e=>{e.preventDefault();move(-1)});
-document.getElementById('right').addEventListener('pointerdown',e=>{e.preventDefault();move(1)});
-window.addEventListener('keydown',e=>{if(['ArrowLeft','a','A'].includes(e.key)){e.preventDefault();move(-1)}if(['ArrowRight','d','D'].includes(e.key)){e.preventDefault();move(1)}if(e.key===' '&&!running)start()});
-let sx=0;canvas.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});canvas.addEventListener('touchend',e=>{let dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>25)move(dx>0?1:-1)},{passive:true});
-draw();
-if('serviceWorker' in navigator&&location.protocol!=='file:')window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
-})();
+function renderMain(){const p=princesses[selected];$('mainCharacter').innerHTML=svgFor(p);$('princessName').textContent=p.name;$('lookCount').textContent='VISUAL '+String(saved+1).padStart(2,'0');}
+function renderAvatars(){$('avatarGrid').innerHTML=princesses.map((p,i)=>'<button class="avatar-card '+(i===selected?'active':'')+'" data-index="'+i+'">'+svgFor(p,true)+'<b>'+p.name+'</b><small>'+p.kind+'</small></button>').join('');document.querySelectorAll('.avatar-card').forEach(b=>b.onclick=()=>{selected=+b.dataset.index;renderAll()})}
+function renderControls(){const list=choices[tab];$('controls').innerHTML='<div class="option-title">'+({hair:'Escolhe o penteado',makeup:'Escolhe a maquilhagem',dress:'Escolhe o traje',accessory:'Escolhe os acessórios'}[tab])+'</div><div class="options">'+list.map((it,i)=>'<button class="opt '+(look[tab]===i?'active':'')+'" data-value="'+i+'"><span class="'+(tab==='hair'||tab==='makeup'||tab==='dress'?'swatch':'emoji')+'" '+(tab==='hair'||tab==='makeup'||tab==='dress'?'style="background:'+palette[tab][i%palette[tab].length]+'"':'')+'>'+(tab==='accessory'?it[1]:'')+'</span>'+it[0]+'</button>').join('')+'</div>';document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{look[tab]=+b.dataset.value;renderAll()})}
+function renderAll(){renderMain();renderAvatars();renderControls();document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab))}
+$('tabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;renderControls();document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b))});
+$('randomBtn').onclick=()=>{selected=Math.floor(Math.random()*princesses.length);for(const k in look)look[k]=Math.floor(Math.random()*choices[k].length);renderAll()};
+$('resetBtn').onclick=()=>{look={hair:0,makeup:0,dress:0,accessory:0};renderAll()};
+$('saveBtn').onclick=()=>{saved++;const data={princess:princesses[selected].name,look,savedAt:new Date().toISOString()};let arr=JSON.parse(localStorage.getItem('gamecris-saved')||'[]');arr.push(data);localStorage.setItem('gamecris-saved',JSON.stringify(arr));$('saveBtn').textContent='✓ Visual guardado';$('lookCount').textContent='VISUAL '+String(saved).padStart(2,'0');setTimeout(()=>$('saveBtn').textContent='♡ Guardar visual',1600)};
+let sound=false;$('soundBtn').onclick=()=>{sound=!sound;$('soundBtn').textContent='♫ Som: '+(sound?'ligado':'desligado')};
+const challenges=['Cria um visual de baile para a princesa.','Escolhe cores suaves e um penteado elegante.','Prepara uma princesa para uma festa no jardim.','Cria um look real com brilho e acessórios.'];$('challengeText').textContent=challenges[Math.floor(Math.random()*challenges.length)];
+renderAll();if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 </script></body></html>
